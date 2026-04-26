@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        /* 🌌 NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 30px;
+
+            background: rgba(18,18,28,0.9);
+            backdrop-filter: blur(10px);
+
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: bold;
+            color: #A78BFA;
+        }
+
+        /* 👤 USER BUTTON */
+        .user-btn {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #EDE9FE;
+            padding: 8px 14px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .user-btn:hover {
+            background: rgba(167,139,250,0.2);
+            box-shadow: 0 0 10px rgba(167,139,250,0.5);
+        }
+
+        /* 📦 DROPDOWN */
+        .dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 50px;
+
+            width: 240px;
+            padding: 15px;
+
+            border-radius: 14px;
+            background: rgba(18,18,28,0.95);
+            backdrop-filter: blur(10px);
+
+            color: #EDE9FE;
+            box-shadow: 0 0 25px rgba(109,40,217,0.3);
+        }
+
+        .dropdown p {
+            margin: 6px 0;
+            font-size: 14px;
+        }
+
+        .dropdown a {
+            display: block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: #A78BFA;
+            font-weight: bold;
+        }
+
+        .dropdown hr {
+            margin: 10px 0;
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .dropdown.show {
+            display: block;
+        }
+
+        /* 🔘 MENU */
+        .menu {
+            margin: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .menu a {
+            text-decoration: none;
+            padding: 14px 20px;
+
+            background: rgba(255,255,255,0.05);
+            border-radius: 14px;
+
+            color: #EDE9FE;
+            font-weight: bold;
+
+            border: 1px solid rgba(255,255,255,0.1);
+
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: rgba(109,40,217,0.2);
+            box-shadow: 0 0 20px rgba(167,139,250,0.5);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="brand">🎓 Student Portal</div>
+
+    <div class="user-menu" style="position: relative;">
+        <button class="user-btn" onclick="toggleMenu()">
+            👋 {{ user[1] }} ▾
+        </button>
+
+        <div class="dropdown" id="dropdownMenu">
+
+            {% if user %}
+                <p><b>DOB:</b> {{ user[2] }}</p>
+                <p><b>Reg No:</b> {{ user[3] }}</p>
+                <p><b>Semester:</b> {{ user[4] }}</p>
+                <p><b>Email:</b> {{ user[5] }}</p>
+            {% endif %}
+
+            <hr>
+
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<!-- MENU -->
+<div class="menu">
+    <a href="/past"> Past Semester</a>
+    <a href="/current"> Current Semester</a>
+    <a href="/prediction"> Prediction</a>
+</div>
+
+<script>
+function toggleMenu() {
+    document.getElementById("dropdownMenu").classList.toggle("show");
+}
+
+document.addEventListener("click", function(event) {
+    const menu = document.querySelector(".user-menu");
+
+    if (!menu.contains(event.target)) {
+        document.getElementById("dropdownMenu").classList.remove("show");
+    }
+});
+</script>
+
+</body>
+</html>

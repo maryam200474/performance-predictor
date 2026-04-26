@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{% block title %}Student System{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- 🏫 COLLEGE HEADER (GLOBAL) -->
+<div class="college-header">
+
+    <img src="{{ url_for('static', filename='logo.png.jpg') }}" class="college-logo">
+
+    <div class="college-text">
+        <h3>INSTITUTE OF ENGINEERING AND TECHNOLOGY</h3>
+        <p>OFFICIAL STUDENT PORTAL</p>
+    </div>
+
+</div>
+
+<!-- 📦 PAGE CONTENT GOES HERE -->
+<div class="page-container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

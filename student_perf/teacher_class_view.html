@@ -1,0 +1,21 @@
+<h2>Class View</h2>
+
+<p>Subject: {{subject}} | Semester: {{semester}}</p>
+
+<table border="1">
+    <tr>
+        <th>Student ID</th>
+        <th>Series 1</th>
+        <th>Series 2</th>
+        <th>Series 3</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{row[0]}}</td>
+        <td>{{row[1]}}</td>
+        <td>{{row[2]}}</td>
+        <td>{{row[3]}}</td>
+    </tr>
+    {% endfor %}
+</table>

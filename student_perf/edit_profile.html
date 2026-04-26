@@ -1,0 +1,10 @@
+<h2>Edit Profile</h2>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<form method="POST">
+    <input name="name" value="{{ user[0] }}" placeholder="Name">
+    <input name="phone" value="{{ user[1] }}" placeholder="Phone">
+    <input name="email" value="{{ user[2] }}" placeholder="Email">
+
+    <button type="submit">Update</button>
+</form>

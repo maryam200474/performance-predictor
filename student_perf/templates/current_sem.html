@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Current Semester</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: radial-gradient(circle at top, #111827, #05060a);
+        color: #e5e7eb;
+    }
+
+    .main-container {
+        padding: 35px;
+        text-align: center;
+    }
+
+    h2 {
+        color: #c4b5fd;
+        margin-bottom: 18px;
+    }
+
+    /* BUTTONS */
+    .btn-container {
+        margin-bottom: 25px;
+    }
+
+    button {
+        padding: 11px 18px;
+        margin: 6px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        background: rgba(255,255,255,0.06);
+        color: #e5e7eb;
+        transition: 0.25s;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        background: rgba(167,139,250,0.15);
+    }
+
+    .active-btn {
+        background: linear-gradient(135deg, #a78bfa, #7c3aed) !important;
+        color: black !important;
+    }
+
+    /* SECTIONS */
+    .section {
+        display: none;
+        margin-top: 20px;
+    }
+
+    /* TABLE */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 18px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.03);
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    th {
+        background: rgba(124,58,237,0.2);
+        color: #c4b5fd;
+    }
+
+    tr:hover {
+        background: rgba(167,139,250,0.08);
+    }
+
+    .attendance-box {
+        margin: 10px auto;
+        padding: 12px 20px;
+        border-radius: 12px;
+        background: rgba(167,139,250,0.1);
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <h2>📊 Current Semester</h2>
+
+    <!-- BUTTONS -->
+    <div class="btn-container">
+        <button id="internalBtn" class="active-btn">Internal</button>
+        <button id="assignmentBtn">Assignments</button>
+        <button id="attendanceBtn">Attendance</button>
+    </div>
+
+    <!-- INTERNAL -->
+    <div id="internalSection" class="section" style="display:block;">
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Series 1</th>
+                <th>Series 2</th>
+                <th>Series 3</th>
+            </tr>
+
+            {% for row in marks %}
+            <tr>
+                <td>{{ row[2] }}</td>
+                <td>{{ row[3] }}</td>
+                <td>{{ row[4] }}</td>
+                <td>{{ row[5] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- ASSIGNMENTS -->
+    <div id="assignmentSection" class="section">
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Assignment 1</th>
+                <th>Assignment 2</th>
+            </tr>
+
+            {% for row in assignments %}
+            <tr>
+                <td>{{ row[2] }}</td>
+                <td>{{ row[3] }}</td>
+                <td>{{ row[4] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- ATTENDANCE -->
+    <div id="attendanceSection" class="section">
+
+        <div class="attendance-box">
+            <h3>📅 Overall Attendance: {{ attendance_avg }}%</h3>
+        </div>
+
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Jan</th>
+                <th>Feb</th>
+                <th>Mar</th>
+                <th>Avg</th>
+            </tr>
+
+            {% for row in attendance_rows %}
+            <tr>
+                <td>{{ row.subject }}</td>
+                <td>{{ row.jan }}</td>
+                <td>{{ row.feb }}</td>
+                <td>{{ row.mar }}</td>
+                <td>{{ row.avg }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+<script>
+const buttons = {
+    internalBtn: "internalSection",
+    assignmentBtn: "assignmentSection",
+    attendanceBtn: "attendanceSection"
+};
+
+// default show
+document.getElementById("internalSection").style.display = "block";
+
+// click logic
+Object.keys(buttons).forEach(btnId => {
+    document.getElementById(btnId).addEventListener("click", function () {
+
+        // hide all
+        Object.values(buttons).forEach(sec => {
+            document.getElementById(sec).style.display = "none";
+        });
+
+        // remove active
+        Object.keys(buttons).forEach(b => {
+            document.getElementById(b).classList.remove("active-btn");
+        });
+
+        // show selected
+        document.getElementById(buttons[btnId]).style.display = "block";
+        document.getElementById(btnId).classList.add("active-btn");
+    });
+});
+</script>
+
+</body>
+</html>

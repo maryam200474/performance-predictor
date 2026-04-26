@@ -1,0 +1,344 @@
+/* 🔥 RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 🌌 BODY */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0A0A12, #12121C);
+    color: #EDE9FE;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 🌟 SOFT BACKGROUND GLOW */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: radial-gradient(circle at top left, rgba(167,139,250,0.15), transparent 40%),
+                radial-gradient(circle at bottom right, rgba(109,40,217,0.12), transparent 40%);
+
+    z-index: -1;
+}
+
+/* 🧭 NAVBAR */
+nav {
+    background: rgba(18,18,28,0.9);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 4px 25px rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+}
+
+nav h3 {
+    color: #A78BFA;
+}
+
+/* 📦 CARD / FORM CONTAINER */
+.container, form {
+    width: 360px;
+    margin: 80px auto;
+    background: rgba(18, 18, 28, 0.75);
+
+    padding: 28px;
+    border-radius: 18px;
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 0 25px rgba(109, 40, 217, 0.25),
+        inset 0 0 10px rgba(255,255,255,0.03);
+
+    border: 1px solid rgba(255,255,255,0.06);
+
+    text-align: center;
+
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* ✨ HEADINGS */
+h2 {
+    font-size: 26px;
+    margin-bottom: 15px;
+    color: #EDE9FE;
+    letter-spacing: 0.5px;
+}
+
+/* 🧾 INPUTS */
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+
+    border-radius: 10px;
+    border: 1px solid transparent;
+
+    background: #1A1625;
+    color: #EDE9FE;
+
+    transition: 0.3s ease;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border: 1px solid rgba(167,139,250,0.5);
+    box-shadow: 0 0 12px rgba(167,139,250,0.25);
+}
+
+/* 🔘 BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+
+    background: linear-gradient(135deg, #6D28D9, #A78BFA);
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    box-shadow: 0 0 15px rgba(167, 139, 250, 0.3);
+}
+
+button:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 0 25px rgba(167, 139, 250, 0.5);
+}
+
+/* 📊 MENU */
+.menu {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.menu a {
+    width: 300px;
+    margin: 12px;
+    padding: 14px;
+
+    background: rgba(18,18,28,0.8);
+    color: #EDE9FE;
+
+    text-decoration: none;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+
+    transition: 0.3s;
+
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 0 15px rgba(109, 40, 217, 0.2);
+}
+
+.menu a:hover {
+    background: #1F1B2E;
+    transform: scale(1.03);
+}
+
+/* 📊 TABLE */
+table {
+    width: 85%;
+    margin: 30px auto;
+    border-collapse: collapse;
+
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    background: linear-gradient(135deg, #6D28D9, #A78BFA);
+    padding: 12px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+tr:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* 📦 RESULT CARD */
+.result-card {
+    margin: 40px auto;
+    padding: 25px;
+    width: 85%;
+    max-width: 600px;
+
+    background: rgba(18, 18, 28, 0.85);
+    border-radius: 16px;
+
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(109, 40, 217, 0.25);
+}
+
+.result-card p {
+    margin: 10px 0;
+}
+
+/* 🎯 COLORS */
+.good { color: #22D3EE; }
+.average { color: #FACC15; }
+.bad { color: #FB7185; }
+
+/* 💡 SUGGESTION BOX */
+.suggestion {
+    margin-top: 20px;
+    padding: 15px;
+
+    border-radius: 12px;
+    background: rgba(109, 40, 217, 0.1);
+
+    border-left: 4px solid #A78BFA;
+}
+
+/* ⚠ ALERT */
+.alert {
+    color: #FACC15;
+    margin-top: 10px;
+}
+
+/* ✨ ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 🌌 HEADER (FIXED — NO CONFLICT VERSION) */
+.college-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 75px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 25px;
+
+    background: rgba(18, 18, 28, 0.75);
+    backdrop-filter: blur(22px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+
+    z-index: 1000;
+
+    box-shadow: 0 6px 22px rgba(0,0,0,0.35);
+}
+
+/* 🏫 BRAND */
+.college-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* 🌟 LOGO (FIXED BIG VERSION) */
+/* 🌌 HEADER */
+.college-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 75px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 28px;
+
+    background: rgba(18, 18, 28, 0.75);
+    backdrop-filter: blur(22px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+
+    z-index: 1000;
+
+    box-shadow: 0 6px 22px rgba(0,0,0,0.35);
+}
+
+/* 🏫 LEFT GROUP */
+.college-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* 🌟 LOGO */
+.college-logo {
+    width: 64px;
+    height: 64px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 2px solid rgba(167,139,250,0.5);
+
+    box-shadow: 0 0 25px rgba(167,139,250,0.6);
+
+    transition: 0.3s ease;
+}
+
+.college-logo:hover {
+    transform: scale(1.08);
+}
+
+/* ✍️ TEXT */
+.college-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.college-text h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #EDE9FE;
+}
+
+.college-text p {
+    font-size: 11px;
+    color: rgba(237, 233, 254, 0.65);
+}
+
+/* 🎓 RIGHT TITLE */
+.portal-title {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+
+    color: #EDE9FE;
+
+    text-shadow: 0 0 18px rgba(167,139,250,0.25);
+}
